@@ -1,0 +1,47 @@
+```{r install packages, include=FALSE}
+
+knitr::opts_chunk$set(echo = TRUE)
+
+# path <- "C:/Users/claraba/Documents/PhD_work/Papers/SteelREMIND/Analysis/analysis"
+# knitr::opts_knit$set(
+#     root.dir = path
+#     )
+    
+required_packages <- c("ggpubr", "ggplot2", "quitte", "tidyverse", "mrremind", "magclass", "waterfalls", "dplyr", "gridExtra", "grid", "purrr")
+
+for (pkg in required_packages) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg)
+  }
+}
+```
+
+
+```{R define scenarios}
+npi <- list(
+  name = "Curr_Pol",
+  mif = "inputdata/mif/REMIND_generic_SSP2IndiaHigh-NPi2025.mif",
+  gdx = "inputdata/gdx/SSP2IndiaHigh-NPi2025.gdx"
+)
+nz <- list(
+  name = "NZ2070",
+  mif = "inputdata/mif/REMIND_generic_SSP2IndiaHigh-PkBudg1000-IndiaNZ.mif",
+  gdx = "inputdata/gdx/SSP2IndiaHigh-PkBudg1000-IndiaNZ.gdx"
+)
+```
+
+```{r calculate investment costs, include=TRUE}
+
+source("analysis/R/calc_investment_costs.R")
+
+df.total_Inv <- combine_investment_costs(list(npi, nz))
+plot_investment_costs(df.total_Inv)
+
+```
+
+```{r plot emission intensity}
+source("analysis/R/calc_em_intensity.R")
+df_em_intensity <- combine_em_intensity(list(npi, nz))
+plot_emission_intensity(df_em_intensity)
+
+```
